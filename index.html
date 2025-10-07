@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Shop - Каталог</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: #f9f9f9;
+        }
+
+        /* Адаптивна рамка для header */
+        .header-frame {
+            width: 90%;
+            max-width: 1313px;
+            height: auto;
+            min-height: 138px;
+            position: relative;
+            margin: 48px auto;
+            border: 1px solid transparent;
+            opacity: 1;
+            box-sizing: border-box;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        header {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .social {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 0;
+            flex: 1;
+            justify-content: flex-start;
+        }
+
+        .social img {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .social img:hover {
+            transform: scale(1.1);
+        }
+
+        .social img.twitter {
+            width: 22px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .logo-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-images {
+            position: relative;
+            width: 32px;
+            height: 32px;
+        }
+
+        .logo img.bg {
+            width: 32px;
+            height: 32px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .logo img.icon {
+            width: 35px;
+            height: 35px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: clamp(20px, 4vw, 30px);
+            color: rgb(185, 39, 112);
+            white-space: nowrap;
+        }
+
+        .icons {
+            display: flex;
+            gap: 15px;
+            margin-right: 0;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .icons img {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-line {
+            width: 100%;
+            height: 0px;
+            border: 1px solid rgba(114, 113, 116, 0.2);
+            margin: 20px auto 0 auto;
+        }
+
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: clamp(20px, 3vw, 40px);
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 18px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav ul li a:hover {
+            color: rgb(185, 39, 112);
+        }
+
+        .dropdown-icon {
+            width: 12px;
+            height: 12px;
+            margin-left: 2px;
+            cursor: pointer;
+        }
+
+        /* Стилі для каталогу */
+        .catalog-section {
+            margin-top: 30px;
+            padding: 0 20px;
+        }
+
+        .main-container {
+            display: flex;
+            max-width: 1300px;
+            gap: 20px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .content-wrapper {
+            flex: 1;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .sidebar {
+            width: 300px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .results-text {
+            font-family: Montserrat;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: rgba(80, 78, 74, 1);
+            margin-bottom: 20px;
+        }
+
+        .image-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .image-container {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+
+        .image-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .image-wrapper img {
+            width: 200px;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 54px;
+            height: 28px;
+            background: rgba(185, 39, 112, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: Montserrat;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 12px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            text-transform: uppercase;
+        }
+
+        .image-text {
+            font-family: Montserrat;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 19px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: #000000;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-family: Montserrat;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 19px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: #000000;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            width: 156px;
+            height: 40px;
+            background: rgba(185, 39, 112, 1);
+            color: white;
+            font-family: SF Pro;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 17px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .dropdown {
+            position: absolute;
+            width: 202px;
+            height: 40px;
+            top: 15px;
+            right: 20px;
+            opacity: 1;
+            border: 1px solid rgba(80, 78, 74, 1);
+            background-color: white;
+            border-radius: 4px;
+            padding: 0 10px;
+            font-family: Montserrat;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 16px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: rgba(80, 78, 74, 1);
+            z-index: 10;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .page-square {
+            width: 41px;
+            height: 40px;
+            background: rgba(185, 39, 112, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .page-square-transparent {
+            width: 41px;
+            height: 40px;
+            background: transparent;
+            border: 1px solid rgba(185, 39, 112, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .page-number {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            color: white;
+        }
+
+        .page-number-pink {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            color: rgba(185, 39, 112, 1);
+        }
+
+        .next-btn {
+            width: 88px;
+            height: 40px;
+            background: white;
+            border: 1px solid rgba(185, 39, 112, 1);
+            border-radius: 4px;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+        }
+
+        .sidebar-search-container {
+            width: 100%;
+            height: 40px;
+            border: 1px solid rgba(80, 78, 74, 1);
+            background-color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .sidebar-search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-family: Montserrat;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 16px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: rgba(80, 78, 74, 1);
+            background: transparent;
+        }
+
+        .sidebar-search-input::placeholder {
+            color: rgba(80, 78, 74, 1);
+        }
+
+        .sidebar-search-icon {
+            margin-left: 10px;
+            font-size: 16px;
+            color: rgba(80, 78, 74, 1);
+        }
+
+        .sidebar-title {
+            font-family: Montserrat;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 17px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .top-images-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .top-image-item {
+            width: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-image-item img {
+            width: 87px;
+            height: 87px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .top-image-text {
+            font-family: Montserrat;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 13px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: #000000;
+            white-space: nowrap;
+        }
+
+        .stars {
+            color: gold;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .top-price {
+            font-family: Montserrat;
+            font-weight: 700;
+            font-size: 15px;
+            color: #000000;
+        }
+
+        /* Footer Styles */
+        .footer-section {
+            margin-top: 30px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .footer-header {
+            height: 192px;
+            background: rgba(80, 78, 74, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-header-title {
+            position: absolute;
+            top: 50px;
+            left: 20px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 19px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: white;
+            z-index: 2;
+            width: auto;
+            text-align: left;
+        }
+
+        .vertical-lines {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            width: 100%;
+            padding: 10px 0;
+            margin-top: -50px;
+        }
+
+        .line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 10px;
+        }
+
+        .line img {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+        }
+
+        .horizontal-images {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 40px;
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            padding: 0 10px;
+        }
+
+        .horizontal-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .horizontal-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .footer-content {
+            min-height: calc(100vh - 192px);
+            background: white;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+
+        .links-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+
+        .link {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 15px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: black;
+            text-align: center;
+        }
+
+        .about-us-container,
+        .interesting-links-container,
+        .achievements-container,
+        .contact-us-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .sub-links {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+            align-items: flex-start;
+        }
+
+        .sub-link {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 15px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: black;
+            text-align: left;
+            margin-top: 5px;
+        }
+
+        .shipping-section {
+            padding: 0 20px;
+            margin-top: auto;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .shipping-info {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 15px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: black;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .shipping-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .shipping-line {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 15px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: black;
+            text-align: left;
+            margin-top: 5px;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 8px;
+        }
+
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #FF69B4;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 15px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: black;
+        }
+
+        .contact-text-multi {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .copyright {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 14px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: grey;
+            text-align: center;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        /* Медіа-запити для адаптивності */
+        @media (max-width: 1200px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            .top-images-column {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .top-image-item {
+                width: 45%;
+                min-width: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-frame {
+                margin: 30px auto;
+                padding: 15px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .social,
+            .icons {
+                justify-content: center;
+                flex: none;
+            }
+
+            .logo {
+                order: -1;
+                margin: 5px 0;
+            }
+
+            .nav-line {
+                margin: 15px auto 0 auto;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav ul li a {
+                font-size: 16px;
+            }
+
+            .catalog-section {
+                padding: 0 10px;
+            }
+
+            .container,
+            .sidebar {
+                padding: 15px;
+            }
+
+            .image-row {
+                justify-content: center;
+            }
+
+            .dropdown {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .image-container {
+                min-width: 150px;
+            }
+
+            .image-wrapper img {
+                width: 150px;
+                height: 200px;
+            }
+
+            .top-image-item {
+                width: 100%;
+            }
+
+            /* Footer mobile styles */
+            .links-container {
+                flex-direction: column;
+                gap: 40px;
+                margin-bottom: 40px;
+            }
+
+            .about-us-container,
+            .interesting-links-container,
+            .achievements-container,
+            .contact-us-container {
+                margin-bottom: 0;
+            }
+
+            .contact-us-container {
+                order: 4;
+            }
+
+            .shipping-section {
+                margin-top: 0;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-frame {
+                margin: 20px auto;
+                padding: 10px;
+            }
+
+            .social {
+                gap: 10px;
+            }
+
+            .icons {
+                gap: 10px;
+            }
+
+            .logo-content {
+                gap: 8px;
+            }
+
+            nav ul {
+                gap: 10px 20px;
+            }
+
+            nav ul li a {
+                font-size: 14px;
+            }
+
+            .catalog-section {
+                padding: 0 5px;
+            }
+
+            .container,
+            .sidebar {
+                padding: 10px;
+            }
+
+            .image-container {
+                min-width: 100%;
+            }
+
+            .image-wrapper img {
+                width: 100%;
+                max-width: 250px;
+                height: 300px;
+            }
+
+            .add-to-cart-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .shipping-section {
+                margin-top: -150px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .header-frame {
+                margin: 48px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Адаптивна рамка для header -->
+    <div class="header-frame">
+        <header>
+            <!-- Ліві соціальні іконки -->
+            <div class="social">
+                <a href="#"><img
+                        src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/facebook.png"
+                        alt="Facebook"></a>
+                <a href="#"><img
+                        src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/twitter.png"
+                        alt="Twitter" class="twitter"></a>
+                <a href="#"><img
+                        src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/instagram.png"
+                        alt="Instagram"></a>
+            </div>
+
+            <!-- Центр логотип -->
+            <div class="logo">
+                <div class="logo-content">
+                    <div class="logo-images">
+                        <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/bg.png"
+                            class="bg" alt="">
+                        <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/image.png"
+                            class="icon" alt="">
+                    </div>
+                    <div class="logo-text">BEST SHOP</div>
+                </div>
+            </div>
+
+            <!-- Праві іконки -->
+            <div class="icons">
+                <a href="#"><img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/user.png"
+                        alt="User"></a>
+                <a href="#"><img
+                        src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/shopping-cart.png"
+                        alt="Cart"></a>
+            </div>
+        </header>
+
+        <!-- Роздільна лінія -->
+        <div class="nav-line"></div>
+
+        <!-- Навігація -->
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Catalog <span class="dropdown-icon">▼</span></a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Секція каталогу -->
+    <div class="catalog-section">
+        <div class="main-container">
+            <div class="content-wrapper">
+                <div class="container">
+                    <div class="results-text">Showing 1-12 Of 15 Results</div>
+
+                    <select class="dropdown">
+                        <option value="">Default Sorting</option>
+                        <option value="1">Option 1</option>
+                        <option value="2">Option 2</option>
+                        <option value="3">Option 3</option>
+                    </select>
+
+                    <div class="image-row">
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog1.png"
+                                    alt="Валіза 1">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog2.png"
+                                    alt="Валіза 2">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog3.png"
+                                    alt="Валіза 3">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                    </div>
+                    <div class="image-row">
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog4.png"
+                                    alt="Валіза 4">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog5.png"
+                                    alt="Валіза 5">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog6.png"
+                                    alt="Валіза 6">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                    </div>
+                    <div class="image-row">
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog7.png"
+                                    alt="Валіза 7">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog8.png"
+                                    alt="Валіза 8">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog9.png"
+                                    alt="Валіза 9">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                    </div>
+                    <div class="image-row">
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog10.png"
+                                    alt="Валіза 10">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog11.png"
+                                    alt="Валіза 11">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                        <div class="image-container">
+                            <div class="image-wrapper">
+                                <div class="sale-badge">SALE</div>
+                                <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/catalog12.png"
+                                    alt="Валіза 12">
+                            </div>
+                            <div class="image-text">Vel vestibulum elit<br>tuvel euqen.</div>
+                            <div class="price">$250</div>
+                            <button class="add-to-cart-btn">Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="pagination">
+                        <div class="page-square" onclick="changePage(1)">
+                            <div class="page-number">1</div>
+                        </div>
+                        <div class="page-square-transparent" onclick="changePage(2)">
+                            <div class="page-number-pink">2</div>
+                        </div>
+                        <button class="next-btn" onclick="nextPage()">NEXT ></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="sidebar-search-container" onclick="focusSidebarSearch()">
+                    <input type="text" class="sidebar-search-input" placeholder="Search Models">
+                    <div class="sidebar-search-icon">🔍</div>
+                </div>
+
+                <div class="sidebar-title">Top Best Sets</div>
+
+                <div class="top-images-column">
+                    <div class="top-image-item">
+                        <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/topcatalog1.png"
+                            alt="Top Валіза 1">
+                        <div>
+                            <div class="top-image-text">Primis in faucibus aenean<br>laoreet rhoncus ipsum eget.</div>
+                            <div class="stars">★★★★★</div>
+                            <div class="top-price">$1200</div>
+                        </div>
+                    </div>
+                    <div class="top-image-item">
+                        <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/topcatalog2.png"
+                            alt="Top Валіза 2">
+                        <div>
+                            <div class="top-image-text">Primis in faucibus aenean<br>laoreet rhoncus ipsum eget.</div>
+                            <div class="stars">★★★★★</div>
+                            <div class="top-price">$1200</div>
+                        </div>
+                    </div>
+                    <div class="top-image-item">
+                        <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/topcatalog3.png"
+                            alt="Top Валіза 3">
+                        <div>
+                            <div class="top-image-text">Primis in faucibus aenean<br>laoreet rhoncus ipsum eget.</div>
+                            <div class="stars">★★★★★</div>
+                            <div class="top-price">$1200</div>
+                        </div>
+                    </div>
+                    <div class="top-image-item">
+                        <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/topcatalog4.png"
+                            alt="Top Валіза 4">
+                        <div>
+                            <div class="top-image-text">Primis in faucibus aenean<br>laoreet rhoncus ipsum eget.</div>
+                            <div class="stars">★★★★★</div>
+                            <div class="top-price">$1200</div>
+                        </div>
+                    </div>
+                    <div class="top-image-item">
+                        <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/topcatalog5.png"
+                            alt="Top Валіза 5">
+                        <div>
+                            <div class="top-image-text">Primis in faucibus aenean<br>laoreet rhoncus ipsum eget.</div>
+                            <div class="stars">★★★★★</div>
+                            <div class="top-price">$1200</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer-section">
+        <div class="footer-header">
+            <div class="footer-header-title">Our Benefits</div>
+            <div class="vertical-lines">
+                <div class="line">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/Path%2022.png"
+                        alt="Line">
+                </div>
+                <div class="line">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/Path%2022.png"
+                        alt="Line">
+                </div>
+                <div class="line">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/Path%2022.png"
+                        alt="Line">
+                </div>
+                <div class="line">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/Path%2022.png"
+                        alt="Line">
+                </div>
+                <div class="line">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/Path%2022.png"
+                        alt="Line">
+                </div>
+                <div class="line">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/Path%2022.png"
+                        alt="Line">
+                </div>
+                <div class="line">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/Path%2022.png"
+                        alt="Line">
+                </div>
+                <div class="line">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/Path%2022.png"
+                        alt="Line">
+                </div>
+            </div>
+            <div class="horizontal-images">
+                <div class="horizontal-img">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/footer1.png"
+                        alt="Footer 1">
+                </div>
+                <div class="horizontal-img">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/footer2.png"
+                        alt="Footer 2">
+                </div>
+                <div class="horizontal-img">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/footer3.png"
+                        alt="Footer 3">
+                </div>
+                <div class="horizontal-img">
+                    <img src="https://raw.githubusercontent.com/KarinaR-Ch/suitcases/refs/heads/main/footer4.png"
+                        alt="Footer 4">
+                </div>
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="links-container">
+                <div class="about-us-container">
+                    <div class="link">About Us</div>
+                    <div class="sub-links">
+                        <div class="sub-link">Organisation</div>
+                        <div class="sub-link">Partners</div>
+                        <div class="sub-link">Clients</div>
+                    </div>
+                </div>
+                <div class="interesting-links-container">
+                    <div class="link">Interesting Links</div>
+                    <div class="sub-links">
+                        <div class="sub-link">Photo Gallery</div>
+                        <div class="sub-link">Our Team</div>
+                        <div class="sub-link">Socials</div>
+                    </div>
+                </div>
+                <div class="achievements-container">
+                    <div class="link">Achievements</div>
+                    <div class="sub-links">
+                        <div class="sub-link">Winning Awards</div>
+                        <div class="sub-link">Press</div>
+                        <div class="sub-link">Our Amazing Clients</div>
+                    </div>
+                </div>
+                <div class="contact-us-container">
+                    <div class="link">Contact Us</div>
+                    <div class="sub-links">
+                        <div class="sub-link">Bendum dolor eu varius. Morbi fermentum velitsodales</div>
+                        <div class="sub-link">egetonec. volutpat orci. Sed ipsum felis, tristique</div>
+                        <div class="sub-link">egestas et, convallis ac velitn consequat nec luctus</div>
+                    </div>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-text">Phone: (+63) 236 6322</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🕒</div>
+                            <div class="contact-text-multi">
+                                <div class="contact-text">Mon - Fri: 10am - 6pm</div>
+                                <div class="contact-text">Sat - Sun: 10am - 6pm</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-text">public@news.com</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-text-multi">
+                                <div class="contact-text">639 Jade Valley,</div>
+                                <div class="contact-text">Washington Dc</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="shipping-section">
+                <div class="shipping-info">Shipping Information</div>
+                <div class="shipping-text">
+                    <div class="shipping-line">Nulla eleifend pulvinar purus, molestie euismod odio imperdiet ac. Ut sit
+                        amet erat nec nibh</div>
+                    <div class="shipping-line">rhoncus varius in non lorem. Donec interdum, lectus in convallis
+                        pulvinar,
+                        enim elit porta sapien,</div>
+                    <div class="shipping-line">vel finibus erat felis sed neque. Etiam aliquet neque sagittis erat
+                        tincidunt
+                        aliquam.</div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">© Copyright 2025</div>
+    </div>
+
+    <script>
+        function changePage(pageNumber) {
+            alert('Перехід на сторінку ' + pageNumber);
+            // Тут може бути код для завантаження інших товарів або переходу на іншу сторінку
+        }
+
+        function nextPage() {
+            alert('Перехід на наступну сторінку');
+            // Тут може бути код для завантаження наступних товарів
+        }
+
+        function focusSidebarSearch() {
+            document.querySelector('.sidebar-search-input').focus();
+        }
+
+        function performSidebarSearch() {
+            const searchTerm = document.querySelector('.sidebar-search-input').value;
+            alert('Пошук в сайдбарі: ' + searchTerm);
+            // Тут може бути код для пошуку товарів
+        }
+
+        document.querySelector('.sidebar-search-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                performSidebarSearch();
+            }
+        });
+    </script>
+</body>
+
+</html>
